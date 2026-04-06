@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Modules</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #005b96;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .module {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      opacity: 1;
+      transition: 0.4s ease;
+    }
+
+    .module.locked {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>Data Science Course</header>
+<div class="container">
+  <div class="module" id="module1">
+     <h2>Module 1: Introduction to Data Science</h2>
+       <p><b>Data Science</b> is a multidisciplinary field that combines aspects of statistics, computer science (especially machine learning), and domain expertise to extract insights and knowledge from data. It is often described as the science of analyzing data to answer questions and make informed decisions. The field aims to find patterns in data, through analysis, and make future predictions. The growing availability of "big data" – datasets so large and complex that traditional data processing applications are inadequate – has led to the emergence of data science as a crucial field for businesses and organizations across various sectors.</p>
+
+<p><b>Why is Data Science important?</b><br>
+Data science allows organizations to make better decisions by analyzing data quickly and accurately. It helps to identify trends, improve efficiency, predict future outcomes, drive innovation, personalize experiences, and even benefit society by improving public services like healthcare and transportation. According to Newton School, data science helps businesses make better decisions by providing objective evidence derived from data analysis. It also enables more accurate performance measurement and helps reduce costs by identifying inefficiencies and optimizing processes.</p>
+
+<p><b>Key concepts in data science</b></p>
+<p><b>Data Collection and Data Quality:</b> Gathering relevant and accurate data from various sources (databases, web scraping, APIs, etc.) is the first step. Ensuring data quality – accuracy, completeness, consistency, and timeliness – is crucial for reliable analysis.<br>
+<b>Exploratory Data Analysis (EDA):</b> This involves exploring the collected data using statistical methods and visualization tools to understand its characteristics, identify patterns, detect anomalies, and summarize its main features.<br>
+<b>Statistical Modeling and Machine Learning:</b> Applying statistical methods and machine learning algorithms to build predictive models, classify data, identify patterns, and make forecasts. Key algorithms include linear regression, decision trees, random forests, and clustering techniques.<br>
+<b>Data Visualization:</b> Presenting data insights through visual representations like charts, graphs, and dashboards to communicate findings effectively and aid in decision-making.<br>
+<b>Model Evaluation and Validation:</b> Ensuring that the built models perform well on unseen data by using evaluation metrics (accuracy, precision, recall, etc.) and techniques like cross-validation and hyperparameter tuning.</p>
+
+<p><b>Applications of data science</b><br>
+Data science has a wide range of applications across various industries:<br>
+<b>Healthcare:</b> Disease diagnosis, drug discovery, personalized medicine, public health tracking.<br>
+<b>Finance:</b> Fraud detection, risk assessment, algorithmic trading, customer segmentation.<br>
+<b>E-commerce:</b> Recommendation systems, price optimization, supply chain management, customer churn prediction.<br>
+<b>Marketing:</b> Customer segmentation, targeted advertising, market research, sentiment analysis.<br>
+<b>Manufacturing:</b> Predictive maintenance, quality control, process optimization, supply chain management.<br>
+<b>Social Media:</b> Content recommendations, sentiment analysis, user behavior analysis, community detection.</p>
+
+<p><b>Data science lifecycle</b><br>
+The data science lifecycle typically involves the following stages:<br>
+<b>Data Capture:</b> Gathering raw structured and unstructured data from various sources.<br>
+<b>Data Maintenance:</b> Cleaning, transforming, and formatting the data for analysis.<br>
+<b>Data Processing:</b> Applying data mining, clustering/classification, data modeling, and summarization techniques to identify patterns and relationships.<br>
+<b>Data Analysis:</b> Conducting exploratory, confirmatory, predictive, and qualitative analysis to understand data characteristics, generate insights, and make forecasts.<br>
+<b>Communication:</b> Presenting findings and insights through visualizations and reports to stakeholders.</p>
+
+    <iframe id="video1" src="https://www.youtube.com/embed/RBSUwFGa6Fk"></iframe>
+  </div>
+
+  <div class="module locked" id="module2">
+    <h2>Module 2: Data Collection & Preprocessing</h2>
+        <p><b>Data collection and preprocessing</b> are crucial initial stages in any data science project. The quality of the insights derived directly depends on the quality of the data, and raw data is often messy, incomplete, and inconsistent.</p>
+
+<p><b>Data collection</b><br>
+Data collection is the systematic process of gathering information from various sources to be used for analysis, modeling, and decision-making. It provides the raw material for deriving insights and predictions.</p>
+
+<p><b>Methods of data collection</b><br>
+Data can be collected through several methods, including primary, secondary, and automated methods. <b>Primary data collection</b> involves gathering new data directly through techniques like surveys, interviews, observations, experiments, and focus groups. <b>Secondary data collection</b> utilizes existing data from published sources, online databases, government records, and publicly available data. <b>Automated and digital data collection</b> methods include online polls, web and app analytics, sensor and IoT data collection, web scraping, and API-based data collection.</p>
+
+<p><b>Types of data</b><br>
+Data can be broadly classified into <b>quantitative</b> and <b>qualitative</b> types. Quantitative data is numerical and can be discrete (countable values) or continuous (any value within a range). Qualitative data is non-numerical and describes qualities or characteristics, categorized as nominal (labels without order) or ordinal (categories with a natural order).</p>
+
+<p><b>Data preprocessing</b><br>
+Data preprocessing is a crucial step in preparing raw data for analysis by cleaning and transforming it into a usable format. It aims to ensure that the data is accurate, consistent, and ready for further analysis or modeling.</p>
+
+<p><b>Stages in data preprocessing</b><br>
+Data preprocessing typically involves four main stages:<br>
+<b>Data Cleaning:</b> This involves handling missing values, dealing with noisy data, removing duplicates, correcting inconsistencies, and handling outliers.<br>
+<b>Data Integration:</b> This is the process of combining data from multiple sources. Techniques include schema integration, object matching, data consolidation, and data virtualization.<br>
+<b>Data Transformation:</b> This stage converts data into a format suitable for analysis through methods like smoothing, aggregation, normalization, standardization, discretization, and feature engineering.<br>
+<b>Data Reduction:</b> This aims to reduce the dataset's size while maintaining key information using techniques such as dimensionality reduction (e.g., PCA), numerosity reduction, and feature selection.</p>
+
+<p><b>Why is data preprocessing essential?</b><br>
+Data preprocessing is essential for ensuring data quality, which directly enhances the performance of machine learning models. It also improves computational efficiency by reducing dataset size and irrelevant features. Preprocessing facilitates feature engineering and ultimately enhances the interpretability and generalizability of models.</p>
+
+    <iframe id="video2" src="https://www.youtube.com/embed/EWp1LM9KVRs&list=PLfFghEzKVmjuUzJtZkI38zqMEKb1yCH91"></iframe>
+  </div>
+
+  <div class="module locked" id="module3">
+  <h2>Module 3: Exploratory Data Analysis (EDA)</h2>
+      <p><b>Exploratory Data Analysis (EDA)</b> is a critical initial phase in the data analysis workflow, where the primary features of a dataset are summarized and investigated, often utilizing visual techniques. It involves examining and visualizing data to understand its main characteristics, identify patterns, spot anomalies, and even generate hypotheses for further analysis or model building.</p>
+
+<p><b>Purpose of EDA</b><br>
+The main goal of EDA is to help data scientists and analysts gain a deep understanding of the dataset's structure, characteristics, and potential issues before applying more advanced analytical or modeling techniques.</p>
+
+<p>EDA serves several key purposes:<br>
+<b>Understanding Data Structure and Distribution:</b> EDA helps identify data types, formats, and distributions, like normal or skewed distribution for numerical variables.<br>
+<b>Detecting Outliers and Anomalies:</b> EDA reveals unusual or extreme values that deviate significantly from the rest of the data. Identifying these outliers is crucial because they can skew analysis results and affect model performance.<br>
+<b>Uncovering Patterns and Relationships:</b> EDA helps discover trends, correlations, and other hidden structures within the data. This includes exploring relationships between variables through visualizations like scatter plots and correlation matrices.<br>
+<b>Assessing Data Quality:</b> EDA helps identify and address data quality issues like missing values, errors, inconsistencies, or duplicates, according to Dasca Certification.<br>
+<b>Generating Hypotheses:</b> EDA often reveals interesting patterns or insights that can form the basis for formulating and testing hypotheses about the data.<br>
+<b>Informing Data Preparation and Feature Selection:</b> Insights gained from EDA can guide decisions about data cleaning, transformation (e.g., scaling, normalization, encoding categorical variables), and which features to select for analysis or model building.<br>
+<b>Choosing Appropriate Analytical Methods:</b> By understanding the data's characteristics and distributions, EDA helps in selecting suitable statistical tests or machine learning algorithms for subsequent analysis.<br>
+<b>Communicating Insights:</b> EDA enables the creation of clear and informative visualizations and summary statistics that facilitate effective communication of findings and insights to stakeholders.</p>
+
+<p><b>Key techniques for EDA</b><br>
+EDA employs a combination of non-graphical and graphical techniques to analyze data:</p>
+
+<p><b>Non-graphical techniques</b><br>
+Non-graphical techniques for EDA include:<br>
+<b>Descriptive Statistics:</b> Calculating measures of central tendency and spread.<br>
+<b>Frequency Distributions:</b> Examining the frequency of unique values or categories.<br>
+<b>Correlation Analysis:</b> Measuring linear relationships between variables.<br>
+<b>Cross-tabulation:</b> Exploring frequency distributions of two categorical variables, according to Medium.<br>
+<b>Identifying Missing Values and Outliers:</b> Detecting and quantifying missing data and recognizing significantly deviating data points.</p>
+
+<p><b>Graphical techniques</b><br>
+Graphical techniques used in EDA include:<br>
+<b>Histograms:</b> Visualize frequency distribution and shape.<br>
+<b>Box Plots:</b> Show data spread and quartiles.<br>
+<b>Scatter Plots:</b> Visualize the relationship between two continuous variables.<br>
+<b>Bar Charts:</b> Represent and compare categorical data.<br>
+<b>Line Charts:</b> Display trends over time.<br>
+<b>Pair Plots:</b> Provide a comprehensive view of multiple variables.<br>
+<b>Heatmaps:</b> Visualize data using color gradients.</p>
+
+<p><b>Workflow and iterative nature</b><br>
+EDA is an iterative process. A typical workflow involves:<br>
+<b>Understanding the Data.</b><br>
+<b>Initial Data Exploration.</b><br>
+<b>Data Cleaning and Preprocessing.</b><br>
+<b>Univariate Analysis.</b><br>
+<b>Bivariate Analysis.</b><br>
+<b>Multivariate Analysis.</b><br>
+<b>Feature Selection.</b><br>
+<b>Hypothesis Generation and Testing.</b><br>
+<b>Reporting and Communication.</b></p>
+
+<p><b>Importance in the data science lifecycle</b><br>
+EDA is a foundational step that prepares data for advanced analysis and modeling. It helps ensure data quality, informs preprocessing and feature engineering, guides model selection, and improves model interpretability, according to Techcanvass. Skipping thorough EDA can lead to inaccurate results and misleading conclusions.</p>
+    <iframe id="video3" src="https://www.youtube.com/embed/GflV0yUFb3Y"></iframe>
+  </div>
+
+  <div class="module locked" id="module4">
+     <h2>Module 4: Machine Learning Fundamentals</h2>
+        <p><b>Machine Learning (ML)</b> is a subfield of artificial intelligence (AI) that empowers computer systems to learn from data, identify patterns, and make predictions or decisions without explicit programming. It is a powerful tool used in data science to derive insights and solve complex problems in various industries.</p>
+
+<p><b>Key concepts in machine learning</b><br>
+<b>Data:</b> The foundation of machine learning, providing the information from which models learn patterns and relationships.<br>
+<b>Features:</b> These are the input variables or attributes used by the model to learn and make predictions.<br>
+<b>Labels:</b> The output or target variable that the model is trained to predict.<br>
+<b>Algorithms:</b> Mathematical methods that enable machines to learn from data and find patterns. Different algorithms are suited for different tasks, such as classification or regression.<br>
+<b>Models:</b> The outcome of the learning process, which is a mathematical function or representation that captures the relationships learned from the data.<br>
+<b>Training:</b> The process of feeding data into an algorithm to enable the model to learn and adjust its internal parameters to minimize errors and improve prediction accuracy.<br>
+<b>Evaluation:</b> Assessing the model's performance on unseen data to ensure it generalizes well to new, real-world scenarios.</p>
+
+<p><b>Types of machine learning</b><br>
+Machine learning approaches are typically categorized based on how the learning process takes place and the nature of the data involved.</p>
+
+<p><b>Supervised Learning:</b> Uses labeled data to train models that predict outcomes for new data. This includes classification (predicting discrete labels) and regression (predicting continuous values).<br>
+<b>Unsupervised Learning:</b> Works with unlabeled data to discover hidden patterns, structures, or groups. Techniques include clustering (grouping similar data), dimensionality reduction (reducing features), and anomaly detection (finding unusual data points).<br>
+<b>Reinforcement Learning (RL):</b> Trains an agent through trial and error by interacting with an environment and receiving rewards or penalties. This is useful for sequential decision-making.</p>
+
+<p><b>Common machine learning algorithms</b><br>
+Various algorithms are used for different types of machine learning problems.</p>
+
+<p><b>Supervised Learning Algorithms:</b> Include Linear Regression, Logistic Regression, Decision Trees, Random Forest, Support Vector Machines (SVM), K-Nearest Neighbors (KNN), and Naive Bayes.<br>
+<b>Unsupervised Learning Algorithms:</b> Include K-Means Clustering, Hierarchical Clustering, and Principal Component Analysis (PCA).<br>
+<b>Reinforcement Learning Algorithms:</b> Include Q-Learning and Deep Q-Networks (DQN).</p>
+
+<p><b>Machine learning workflow</b><br>
+A typical machine learning project follows a structured lifecycle involving: project planning, data preparation, model engineering, model evaluation, model deployment, and ongoing monitoring and maintenance.</p>
+
+<p><b>Importance of machine learning in data science</b><br>
+Machine learning is fundamental to data science, enabling the use of large datasets for: automating data analysis, predictive analytics, personalization, classification and clustering, and natural language processing (NLP).</p>
+
+<p><b>Ethical considerations</b><br>
+The use of AI and ML raises ethical concerns such as bias, data privacy, transparency, and impact on employment. Addressing these requires responsible development, testing, monitoring, and prioritizing fairness and accountability.</p>
+
+<p>Machine learning is an essential and evolving field within data science that provides tools for extracting knowledge, automating processes, and making informed decisions across diverse domains.</p>
+    <iframe id="video4" src="https://www.youtube.com/embed/yN7ypxC7838"></iframe>
+  </div>
+
+  <div class="module locked" id="module5">
+    <h2>Module 5: Project Deployment & Hosting</h2>
+        <p>The lifecycle of a data science project generally encompasses the following stages:</p>
+<p><b>Business Understanding:</b> Define the problem, set objectives, identify stakeholders, establish success metrics, and outline the project plan.<br>
+<b>Data Collection:</b> Identify, acquire, and gather relevant data from various internal and external sources (e.g., databases, APIs, web scraping, surveys).<br>
+<b>Data Preparation and Cleaning:</b> Clean, preprocess, and integrate data, including handling missing values, inconsistencies, outliers, and duplicates.<br>
+<b>Exploratory Data Analysis (EDA):</b> Analyze data using statistical methods and visualizations to uncover patterns, trends, relationships, and anomalies.<br>
+<b>Model Building and Evaluation:</b> Select, train, and evaluate suitable machine learning models (e.g., regression, classification, clustering).<br>
+<b>Deployment and Maintenance:</b> Deploy the validated model into a production environment for real-world application, followed by continuous monitoring and maintenance to ensure sustained performance.</p>
+
+<p><b>Real-world project example</b><br>
+Consider a <b>credit card fraud detection system</b>. This project involves building a system to analyze credit card transactions and identify potentially fraudulent activities. According to Built In, this type of project leverages the capabilities of AI, machine learning, and data science to protect credit card holders and companies from financial losses.</p>
+
+<p><b>Problem Statement:</b> The project aims to reduce financial losses caused by credit card fraud by building a system to identify and intercept fraudulent transactions.<br>
+<b>Data Collection:</b> Gather historical credit card transaction data, including details like transaction amount, location, and time.<br>
+<b>Data Preparation and Cleaning:</b> Handle missing values, address outliers in transaction amounts, ensure consistency in data types and formats, and perhaps engineer new features like the frequency of transactions within a short time frame or the geographic distance between consecutive transactions.<br>
+<b>Exploratory Data Analysis (EDA):</b> Analyze spending behavior to identify patterns and anomalies that may indicate fraud. This could involve visualizing transaction distributions, investigating high-value transactions, or looking at the frequency of unusual purchases.<br>
+<b>Model Building and Evaluation:</b> Select and train models such as decision trees, artificial neural networks, or logistic regression on the prepared dataset to predict fraudulent transactions. Evaluate the models using appropriate metrics like accuracy, precision, and recall.<br>
+<b>Deployment and Maintenance:</b> Deploy the trained model to detect fraudulent activities in real-time. This might involve integrating the model with existing payment processing systems to block or flag suspicious transactions automatically.</p>
+    <iframe id="video5" src="https://www.youtube.com/embed/qgf4_5ximzI"></iframe>
+  </div>
+
+  <div class="module locked" id="module6">
+    <h2>Module 6 (Q&A)</h2>
+      <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f4f8;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    #downloadCert, #retakeBtn {
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Web Development Quiz</h1>
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. Which of the following best describes Data Science?</h3>
+      <label><input type="radio" name="q1" value="a" /> The exclusive study of artificial intelligence algorithms.</label><br />
+      <label><input type="radio" name="q1" value="b" /> 
+A field focused solely on database management and querying.</label><br />
+      <label><input type="radio" name="q1" value="c" /> A multidisciplinary field combining statistics, computer science (especially machine learning), and domain expertise to extract insights from data.</label><br />
+    </div>
+
+    <div class="question">
+      <h3>2. What is the primary difference between 'primary' and 'secondary' data collection methods?</h3>
+      <label><input type="radio" name="q2" value="a" /> Primary data involves gathering new data directly, while secondary data utilizes existing data from published sources.</label><br />
+      <label><input type="radio" name="q2" value="b" /> Primary data is collected manually, and secondary data is collected automatically.</label><br />
+      <label><input type="radio" name="q2" value="c" /> Primary data is always numerical, while secondary data is always textual</label><br />
+    </div>
+
+    <div class="question">
+      <h3>3. Which of the following is NOT typically a main stage in data preprocessing?</h3>
+      <label><input type="radio" name="q3" value="a" /> Data Transformation</label><br />
+      <label><input type="radio" name="q3" value="b" /> Data Cleaning</label><br />
+      <label><input type="radio" name="q3" value="c" /> Model Deployment</label><br />
+    </div>
+
+    <div class="question">
+      <h3>4. What is the primary purpose of Exploratory Data Analysis (EDA)??</h3>
+      <label><input type="radio" name="q4" value="a" /> To summarize and investigate the primary features of a dataset, often utilizing visual techniques, to understand its main characteristics and identify patterns.</label><br />
+      <label><input type="radio" name="q4" value="b" /> To deploy the machine learning model into a production environment.</label><br />
+      <label><input type="radio" name="q4" value="c" /> To build and train complex machine learning algorithms.</label><br />
+    </div>
+
+    <div class="question">
+      <h3>5. Which of the following is a graphical technique commonly used in Exploratory Data Analysis (EDA)?</h3>
+      <label><input type="radio" name="q5" value="a" /> Box Plots</label><br />
+      <label><input type="radio" name="q5" value="b" /> 
+Descriptive Statistics</label><br />
+      <label><input type="radio" name="q5" value="c" /> Correlation Analysis</label><br />
+    </div>
+
+    <div class="question">
+      <h3>6. n Machine Learning, what do 'labels' represent?</h3>
+      <label><input type="radio" name="q6" value="a" /> The input variables used by the model to learn.</label><br />
+      <label><input type="radio" name="q6" value="b" /> The output or target variable that the model is trained to predict</label><br />
+      <label><input type="radio" name="q6" value="c" /> 
+The mathematical methods that enable machines to learn.</label><br />
+    </div>
+
+    <div class="question">
+      <h3>7.  Which type of Machine Learning works with unlabeled data to discover hidden patterns or groups?</h3>
+      <label><input type="radio" name="q7" value="a" />
+Unsupervised Learning</label><br />
+      <label><input type="radio" name="q7" value="b" /> 
+Supervised Learning</label><br />
+      <label><input type="radio" name="q7" value="c" /> Reinforcement Learning</label><br />
+    </div>
+
+    <div class="question">
+      <h3>8. Which of the following algorithms is commonly associated with Unsupervised Learning??</h3>
+      <label><input type="radio" name="q8" value="a" /> 
+K-Means Clustering</label><br />
+      <label><input type="radio" name="q8" value="b" /> Logistic Regression</label><br />
+      <label><input type="radio" name="q8" value="c" /> Linear Regression</label><br />
+    </div>
+
+    <div class="question">
+      <h3>9. In the Data Science Lifecycle, what typically follows the 'Exploratory Data Analysis (EDA)' stage?</h3>
+      <label><input type="radio" name="q9" value="a" /> Data Collection</label><br />
+      <label><input type="radio" name="q9" value="b" /> Deployment and Maintenance</label><br />
+      <label><input type="radio" name="q9" value="c" /> Model Building and Evaluation</label><br />
+    </div>
+
+    <div class="question">
+      <h3>10. In the credit card fraud detection project example, which activity would be part of the 'Data Preparation and Cleaning' stage?</h3>
+      <label><input type="radio" name="q10" value="a" /> 
+Handling missing values and engineering new features like frequency of transactions within a short time frame.</label><br />
+      <label><input type="radio" name="q10" value="b" /> Defining the problem statement: to reduce financial losses caused by credit card fraud.</label><br />
+      <label><input type="radio" name="q10" value="c" /> Integrating the final model with existing payment processing systems.</label><br />
+    </div>
+
+   
+    <button type="button" onclick="submitQuiz()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+  <button id="downloadCert" onclick="window.location.href='datascienceCertificate.html'">Download Certificate</button>
+  <button id="retakeBtn" onclick="retryQuiz()">Retake Quiz</button>
+
+  <script>
+    const answers = {
+      q1: "c", q2: "a", q3: "c", q4: "a", q5: "a",
+      q6: "b", q7: "a", q8: "a", q9: "c", q10: "a",
+      
+    };
+function retryQuiz() {
+  document.getElementById("quizForm").reset();
+  document.getElementById("result").innerText = "";
+  document.getElementById("downloadCert").style.display = "none";
+  document.getElementById("retakeBtn").style.display = "none";
+}
+
+    function submitQuiz() {
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for (let key in answers) {
+        let q = document.querySelector(`input[name="${key}"]:checked`);
+        if (q && q.value === answers[key]) {
+          score++;
+        }
+      }
+
+      let percent = (score / total) * 100;
+      document.getElementById("result").innerText = `Your score: ${score}/${total} (${percent.toFixed(0)}%)`;
+
+      if (percent >= 80) {
+        document.getElementById("downloadCert").style.display = "inline-block";
+      } else {
+        document.getElementById("retakeBtn").style.display = "inline-block";
+      }
+    }
+  </script>
+</body>
+
+
+  </div>
+</div>
+
+<!-- Load YouTube IFrame API -->
+<script>
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  var players = [];
+
+  function onYouTubeIframeAPIReady() {
+    for (let i = 1; i <= 5; i++) {
+      players[i] = new YT.Player(`video${i}`, {
+        events: {
+          'onStateChange': (event) => onPlayerStateChange(event, i)
+        }
+      });
+    }
+  }
+
+  function onPlayerStateChange(event, index) {
+    if (event.data === YT.PlayerState.ENDED) {
+      const nextModule = document.getElementById(`module${index + 1}`);
+      if (nextModule) {
+        nextModule.classList.remove("locked");
+        alert(`Module ${index + 1} is now unlocked!`);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Modules</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #005b96;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .module {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      opacity: 1;
+      transition: 0.4s ease;
+    }
+
+    .module.locked {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>Web Development Course</header>
+<div class="container">
+  <div class="module" id="module1">
+     <h2>Module 1: Introduction to HTML</h2>
+        <p>Start with the basics of HTML and CSS.</p>
+        <p>
+          HTML, or HyperText Markup Language, is the standard markup language
+          used to create and structure web pages. It provides the framework for
+          content on the internet, defining how text, images, links, and other
+          media are organized and displayed by web browsers.<br /><br />
+
+          <b>Key aspects of HTML:</b><br /><br />
+
+          <b>Markup Language:</b><br />
+          HTML uses "markup" to annotate text and other content, instructing web
+          browsers on how to render them. This is distinct from a programming
+          language, as HTML focuses on structure and presentation rather than
+          complex logic or interactivity.<br /><br />
+
+          <b>Elements and Tags:</b><br />
+          HTML documents are built using elements, which represent different
+          parts of a web page (e.g., headings, paragraphs, images, links). These
+          elements are defined by tags, enclosed in angle brackets (e.g.,
+          &lt;h1&gt; for a main heading, &lt;p&gt; for a paragraph). Most
+          elements have both an opening tag and a closing tag (e.g.,
+          &lt;p&gt;Content&lt;/p&gt;).<br /><br />
+
+          <b>Attributes:</b><br />
+          Tags can include attributes, which provide additional information
+          about an element. For example, an &lt;img&gt; tag might have a
+          <code>src</code> attribute to specify the image file's location and an
+          <code>alt</code> attribute for alternative text.<br /><br />
+
+          <b>Document Structure:</b><br />
+          Every HTML document follows a basic structure, typically starting with
+          a <code>&lt;!DOCTYPE html&gt;</code> declaration, followed by the
+          <code>&lt;html&gt;</code> element, which contains the
+          <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> sections. The
+          <code>&lt;head&gt;</code> contains metadata (like the page title),
+          while the <code>&lt;body&gt;</code> holds the visible content of the
+          web page.<br /><br />
+
+          <b>Foundation of the Web:</b><br />
+          HTML is the fundamental building block of virtually all websites.
+          While CSS (for styling) and JavaScript (for interactivity) enhance web
+          pages, HTML provides the essential structure and content.
+        </p>
+
+    <iframe id="video1" src="https://www.youtube.com/embed/916GWv2Qs08?enablejsapi=1"></iframe>
+  </div>
+
+  <div class="module locked" id="module2">
+    <h2>Module 2: Introduction to CSS</h2>
+        <p>This module unlocks after you complete Module 1.</p>
+        <p>
+          <b>CSS</b>, or <b>Cascading Style Sheets</b>, is a language used to
+          control the presentation and styling of web pages. It works in
+          conjunction with HTML, which provides the structure and content of a
+          web page, while CSS dictates how that content is visually displayed.
+          <br /><br />
+          <b>Key Concepts:</b><br /><br />
+
+          <b>Separation of Concerns:</b><br />
+          CSS promotes the separation of content (HTML) from presentation (CSS),
+          making web development more organized and maintainable.
+          <br /><br />
+
+          <b>Styling Elements:</b><br />
+          CSS allows you to define styles for various HTML elements,
+          including:<br />
+          - Colors: Text, backgrounds, borders.<br />
+          - Fonts: Typeface, size, weight.<br />
+          - Layout: Positioning elements, margins, padding, dimensions.<br />
+          - Visual Effects: Shadows, transitions, animations.<br /><br />
+
+          <b>Cascading:</b><br />
+          The "cascading" in CSS refers to how styles are applied. When multiple
+          styles apply to the same element, a specific hierarchy determines
+          which style takes precedence (e.g., inline styles override external
+          stylesheets).<br /><br />
+
+          <b>Selectors:</b><br />
+          CSS uses selectors to target specific HTML elements or groups of
+          elements to apply styles. Common selectors include:<br />
+          - <b>Element Selectors:</b> Target all instances of an HTML element
+          (e.g., <code>p</code> for paragraphs).<br />
+          - <b>Class Selectors:</b> Target elements with a specific class
+          attribute (e.g., <code>.my-class</code>).<br />
+          - <b>ID Selectors:</b> Target a unique element with a specific id
+          attribute (e.g., <code>#my-id</code>).<br /><br />
+
+          <b>Properties and Values:</b><br />
+          CSS rules consist of a property and a value, defining a specific
+          style. For example, <code>color: blue;</code> sets the text color to
+          blue.
+        </p>
+
+    <iframe id="video2" src="https://www.youtube.com/embed/1PnVor36_40?enablejsapi=1"></iframe>
+  </div>
+
+  <div class="module locked" id="module3">
+  <h2>Module 3: JavaScript Basics</h2>
+        <p>This module unlocks after you complete Module 2.</p>
+        <p>
+          <b>JavaScript (JS)</b> is a programming language primarily known for
+          adding interactivity and dynamic behavior to websites. It is one of
+          the three core technologies of the World Wide Web, alongside HTML
+          (which provides structure) and CSS (which provides styling).<br /><br />
+
+          <b>Key Concepts of JavaScript:</b><br /><br />
+
+          <b>Client-Side Scripting:</b><br />
+          JavaScript typically runs directly within a user's web browser,
+          allowing web pages to respond to user actions (like clicks, form
+          submissions, or mouse movements) without requiring a full page reload
+          from the server. This is known as client-side scripting.<br /><br />
+
+          <b>Dynamic Content:</b><br />
+          It enables the creation of dynamic content, meaning elements on a
+          webpage can change or update automatically. This includes features
+          like animated graphics, interactive forms, photo slideshows, real-time
+          updates, and more.<br /><br />
+
+          <b>Interaction with HTML and CSS:</b><br />
+          JavaScript works in conjunction with HTML and CSS. It can manipulate
+          the structure (HTML) and style (CSS) of a webpage, allowing for
+          changes to elements, attributes, and styles based on user interaction
+          or other logic.<br /><br />
+
+          <b>Event Handling:</b><br />
+          JavaScript excels at handling events, which are actions or occurrences
+          that happen in the browser (e.g., a button click, a key press, a page
+          load). You can write JavaScript code to execute specific actions when
+          these events occur.<br /><br />
+
+          <b>Variables and Data Types:</b><br />
+          Like other programming languages, JavaScript uses variables to store
+          data. It supports various data types, including numbers, strings
+          (text), booleans (true/false), arrays (lists of values), and objects
+          (collections of key-value pairs).<br /><br />
+
+          <b>Functions:</b><br />
+          Functions are blocks of reusable code that perform specific tasks.
+          They are fundamental for organizing and structuring JavaScript
+          programs.<br /><br />
+
+          <b>Control Flow:</b><br />
+          JavaScript provides control flow statements like conditional
+          statements (if/else) and loops (for, while) to control the order in
+          which code is executed based on certain conditions or to repeat
+          actions.
+        </p>
+    <iframe id="video3" src="https://www.youtube.com/embed/lkIFF4maKMU?enablejsapi=1"></iframe>
+  </div>
+
+  <div class="module locked" id="module4">
+     <h2>Module 4: Responsive Design & Bootstrap</h2>
+        <p>This module unlocks after you complete Module 3.</p>
+        <p>
+          <b>Responsive Design:</b><br />
+          Responsive web design is an approach to web development that aims to
+          make web pages render well on a variety of devices and screen sizes,
+          from small mobile phones to large desktop monitors. This is achieved
+          by using flexible layouts, images, and CSS media queries.<br />
+          The goal is to provide an optimal viewing experience for users,
+          regardless of the device they are using, eliminating the need for
+          separate websites or versions for different devices.<br />
+          <b>Key elements include:</b><br />
+          - Fluid grids<br />
+          - Flexible images<br />
+          - Media queries to apply different styles based on screen
+          characteristics
+        </p>
+
+        <p>
+          <b>Bootstrap:</b><br />
+          Bootstrap is a free and open-source front-end framework that
+          simplifies and accelerates the development of responsive, mobile-first
+          websites.<br />
+          It provides pre-built HTML and CSS-based design templates for common
+          UI components like typography, forms, buttons, navigation, and more,
+          along with optional JavaScript plugins.<br />
+          Bootstrap's core strength lies in its responsive grid system, which
+          allows developers to easily create layouts that adjust dynamically to
+          different screen sizes using a 12-column structure and responsive
+          utility classes.<br />
+          This framework significantly reduces the amount of custom code needed
+          to achieve a responsive design, making web development faster and more
+          efficient.
+        </p>
+    <iframe id="video4" src="https://www.youtube.com/embed/eow125xV5-c?enablejsapi=1"></iframe>
+  </div>
+
+  <div class="module locked" id="module5">
+    <h2>Module 5: Project Deployment & Hosting</h2>
+        <p>This module unlocks after you complete Module 4.</p>
+        <p>
+          <b>Project Deployment</b><br />
+          Project deployment refers to the process of making a software
+          application or website available for end users to interact with on the
+          internet. It involves preparing the code, transferring it to a hosting
+          environment, configuring the application and infrastructure, launching
+          the application, and finally, monitoring and maintaining it.
+        </p>
+
+        <p>
+          <b>Preparation:</b><br />
+          This involves finalizing the code, setting up version control (like
+          Git) to manage changes, and ensuring all necessary resources
+          (databases, APIs, etc.) are ready.
+        </p>
+
+        <p>
+          <b>Configuration:</b><br />
+          This stage tailors the application to the production environment,
+          including setting up environment variables, securing the application
+          with HTTPS, and optimizing its performance (e.g., minifying code,
+          caching).
+        </p>
+
+        <p>
+          <b>Transfer:</b><br />
+          The application's code and dependencies are transferred to the
+          production server. This can be done manually via FTP or SSH, or
+          automatically using a CI/CD pipeline.
+        </p>
+
+        <p>
+          <b>Launch:</b><br />
+          The application is made publicly available at this stage, accessible
+          to users via a specific URL.
+        </p>
+
+        <p>
+          <b>Maintenance and Monitoring:</b><br />
+          This ongoing phase involves monitoring performance, troubleshooting
+          issues, deploying updates, and ensuring data backup and disaster
+          recovery.
+        </p>
+
+        <p>
+          <b>Hosting</b><br />
+          Hosting is the service that provides the online space where your
+          website or application's files and data are stored, making them
+          accessible to users on the internet. Think of it as renting a digital
+          space to build and operate your online presence. When a user enters
+          your website's address, their browser connects to the server where
+          your site is hosted, and the server delivers the web pages to them.
+        </p>
+
+        <p>
+          <b>Types of Hosting</b><br />
+          There are different types of hosting services, each with its own
+          advantages and disadvantages:
+        </p>
+
+        <p>
+          <b>Shared Hosting:</b><br />
+          Multiple websites share resources on a single server, making it a
+          cost-effective option, particularly suitable for small websites with
+          moderate traffic.
+        </p>
+
+        <p>
+          <b>VPS Hosting:</b><br />
+          A physical server is divided into multiple virtual servers, giving
+          each website dedicated resources and more control than shared hosting,
+          suitable for growing websites.
+        </p>
+
+        <p>
+          <b>Dedicated Hosting:</b><br />
+          Provides exclusive use of an entire server for a single website,
+          offering optimal performance and full control, ideal for large
+          enterprises or websites with high traffic.
+        </p>
+
+        <p>
+          <b>Cloud Hosting:</b><br />
+          Uses a network of interconnected servers to distribute resources
+          dynamically, offering high scalability, flexibility, and reliability,
+          well-suited for websites with variable traffic or requiring advanced
+          features.
+        </p>
+
+        <p>
+          <b>Managed Hosting:</b><br />
+          The hosting provider manages server maintenance, updates, and
+          security, freeing businesses to focus on their core activities.
+        </p>
+
+        <p>
+          <b>Reseller Hosting:</b><br />
+          Allows individuals or businesses to buy hosting services and resell
+          them to their clients.
+        </p>
+
+        <p>
+          <b>Colocation Hosting:</b><br />
+          Individuals or businesses rent rack space in a data center to house
+          their own servers and equipment, gaining greater control over their
+          hardware.
+        </p>
+
+        <p>
+          <b>Free Hosting:</b><br />
+          A non-paid service often offered with limitations on resources and
+          features, typically used for testing or small projects.
+        </p>
+
+    <iframe id="video5" src="https://www.youtube.com/embed/lae7m1QQn_w?enablejsapi=1"></iframe>
+  </div>
+
+  <div class="module locked" id="module6">
+    <h2>Module 6 (Q&A)</h2>
+      <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f4f8;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    #downloadCert, #retakeBtn {
+      display: none;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Web Development Quiz</h1>
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. What does HTML stand for?</h3>
+      <label><input type="radio" name="q1" value="a" /> Hyper Trainer Marking Language</label><br />
+      <label><input type="radio" name="q1" value="b" /> Hyper Text Markup Language</label><br />
+      <label><input type="radio" name="q1" value="c" /> Hyper Text Marketing Language</label><br />
+    </div>
+
+    <div class="question">
+      <h3>2. What does CSS stand for?</h3>
+      <label><input type="radio" name="q2" value="a" /> Color Style Sheets</label><br />
+      <label><input type="radio" name="q2" value="b" /> Cascading Style Sheets</label><br />
+      <label><input type="radio" name="q2" value="c" /> Creative Style System</label><br />
+    </div>
+
+    <div class="question">
+      <h3>3. Which tag is used to link JavaScript in HTML?</h3>
+      <label><input type="radio" name="q3" value="a" /> &lt;link&gt;</label><br />
+      <label><input type="radio" name="q3" value="b" /> &lt;js&gt;</label><br />
+      <label><input type="radio" name="q3" value="c" /> &lt;script&gt;</label><br />
+    </div>
+
+    <div class="question">
+      <h3>4. Which is used to style a webpage?</h3>
+      <label><input type="radio" name="q4" value="a" /> HTML</label><br />
+      <label><input type="radio" name="q4" value="b" /> JavaScript</label><br />
+      <label><input type="radio" name="q4" value="c" /> CSS</label><br />
+    </div>
+
+    <div class="question">
+      <h3>5. Which is a JavaScript framework?</h3>
+      <label><input type="radio" name="q5" value="a" /> Django</label><br />
+      <label><input type="radio" name="q5" value="b" /> React</label><br />
+      <label><input type="radio" name="q5" value="c" /> Flask</label><br />
+    </div>
+
+    <div class="question">
+      <h3>6. What is the default file extension for HTML files?</h3>
+      <label><input type="radio" name="q6" value="a" /> .htm</label><br />
+      <label><input type="radio" name="q6" value="b" /> .html</label><br />
+      <label><input type="radio" name="q6" value="c" /> .doc</label><br />
+    </div>
+
+    <div class="question">
+      <h3>7. Which tag creates a line break?</h3>
+      <label><input type="radio" name="q7" value="a" /> &lt;br&gt;</label><br />
+      <label><input type="radio" name="q7" value="b" /> &lt;lb&gt;</label><br />
+      <label><input type="radio" name="q7" value="c" /> &lt;break&gt;</label><br />
+    </div>
+
+    <div class="question">
+      <h3>8. What is the correct way to reference a CSS file?</h3>
+      <label><input type="radio" name="q8" value="a" /> &lt;css src="style.css"&gt;</label><br />
+      <label><input type="radio" name="q8" value="b" /> &lt;style href="style.css"&gt;</label><br />
+      <label><input type="radio" name="q8" value="c" /> &lt;link rel="stylesheet" href="style.css"&gt;</label><br />
+    </div>
+
+    <div class="question">
+      <h3>9. What does DOM stand for?</h3>
+      <label><input type="radio" name="q9" value="a" /> Document Object Model</label><br />
+      <label><input type="radio" name="q9" value="b" /> Digital Output Machine</label><br />
+      <label><input type="radio" name="q9" value="c" /> Data Object Mapping</label><br />
+    </div>
+
+    <div class="question">
+      <h3>10. Which of the following is NOT a semantic HTML tag?</h3>
+      <label><input type="radio" name="q10" value="a" /> &lt;article&gt;</label><br />
+      <label><input type="radio" name="q10" value="b" /> &lt;div&gt;</label><br />
+      <label><input type="radio" name="q10" value="c" /> &lt;header&gt;</label><br />
+    </div>
+
+    <!-- Questions 11 to 20 -->
+    <!-- Just copy and repeat structure for demo simplicity -->
+    <div class="question">
+      <h3>11. Which CSS property controls text size?</h3>
+      <label><input type="radio" name="q11" value="a" /> font-size</label><br />
+      <label><input type="radio" name="q11" value="b" /> text-style</label><br />
+      <label><input type="radio" name="q11" value="c" /> text-size</label><br />
+    </div>
+
+    <div class="question">
+      <h3>12. What’s used to push content to the right in CSS?</h3>
+      <label><input type="radio" name="q12" value="a" /> margin-left</label><br />
+      <label><input type="radio" name="q12" value="b" /> padding-right</label><br />
+      <label><input type="radio" name="q12" value="c" /> float: right</label><br />
+    </div>
+
+    <div class="question">
+      <h3>13. What tag defines a form in HTML?</h3>
+      <label><input type="radio" name="q13" value="a" /> &lt;input&gt;</label><br />
+      <label><input type="radio" name="q13" value="b" /> &lt;form&gt;</label><br />
+      <label><input type="radio" name="q13" value="c" /> &lt;submit&gt;</label><br />
+    </div>
+
+    <div class="question">
+      <h3>14. Which input type creates a password field?</h3>
+      <label><input type="radio" name="q14" value="a" /> type="text"</label><br />
+      <label><input type="radio" name="q14" value="b" /> type="password"</label><br />
+      <label><input type="radio" name="q14" value="c" /> type="hidden"</label><br />
+    </div>
+
+    <div class="question">
+      <h3>15. Which tag creates a hyperlink?</h3>
+      <label><input type="radio" name="q15" value="a" /> &lt;a&gt;</label><br />
+      <label><input type="radio" name="q15" value="b" /> &lt;link&gt;</label><br />
+      <label><input type="radio" name="q15" value="c" /> &lt;href&gt;</label><br />
+    </div>
+
+    <div class="question">
+      <h3>16. JavaScript is a:</h3>
+      <label><input type="radio" name="q16" value="a" /> Programming language</label><br />
+      <label><input type="radio" name="q16" value="b" /> Styling language</label><br />
+      <label><input type="radio" name="q16" value="c" /> Markup language</label><br />
+    </div>
+
+    <div class="question">
+      <h3>17. Which attribute is used to define inline styles?</h3>
+      <label><input type="radio" name="q17" value="a" /> style</label><br />
+      <label><input type="radio" name="q17" value="b" /> class</label><br />
+      <label><input type="radio" name="q17" value="c" /> css</label><br />
+    </div>
+
+    <div class="question">
+      <h3>18. Which is not a valid CSS unit?</h3>
+      <label><input type="radio" name="q18" value="a" /> px</label><br />
+      <label><input type="radio" name="q18" value="b" /> em</label><br />
+      <label><input type="radio" name="q18" value="c" /> hp</label><br />
+    </div>
+
+    <div class="question">
+      <h3>19. How do you comment in JavaScript?</h3>
+      <label><input type="radio" name="q19" value="a" /> // comment</label><br />
+      <label><input type="radio" name="q19" value="b" /> &lt;!-- comment --&gt;</label><br />
+      <label><input type="radio" name="q19" value="c" /> /* comment */</label><br />
+    </div>
+
+    <div class="question">
+      <h3>20. What does API stand for?</h3>
+      <label><input type="radio" name="q20" value="a" /> Application Programming Interface</label><br />
+      <label><input type="radio" name="q20" value="b" /> Application Page Interface</label><br />
+      <label><input type="radio" name="q20" value="c" /> Applied Program Interaction</label><br />
+    </div>
+
+    <button type="button" onclick="submitQuiz()">Submit</button>
+  </form>
+
+  <div id="result"></div>
+  <button id="downloadCert" onclick="window.location.href='webDevelopmentCertificate.html'" >Download Certificate</button>
+  <button id="retakeBtn" onclick="retryQuiz()">Retake Quiz</button>
+
+  <script>
+    const answers = {
+      q1: "b", q2: "b", q3: "c", q4: "c", q5: "b",
+      q6: "b", q7: "a", q8: "c", q9: "a", q10: "b",
+      q11: "a", q12: "a", q13: "b", q14: "b", q15: "a",
+      q16: "a", q17: "a", q18: "c", q19: "a", q20: "a"
+    };
+function retryQuiz() {
+  document.getElementById("quizForm").reset();
+  document.getElementById("result").innerText = "";
+  document.getElementById("downloadCert").style.display = "none";
+  document.getElementById("retakeBtn").style.display = "none";
+}
+
+
+    function submitQuiz() {
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for (let key in answers) {
+        let q = document.querySelector(`input[name="${key}"]:checked`);
+        if (q && q.value === answers[key]) {
+          score++;
+        }
+      }
+
+      let percent = (score / total) * 100;
+      document.getElementById("result").innerText = `Your score: ${score}/${total} (${percent.toFixed(0)}%)`;
+
+      if (percent >= 80) {
+        document.getElementById("downloadCert").style.display = "inline-block";
+      } else {
+        document.getElementById("retakeBtn").style.display = "inline-block";
+      }
+    }
+  </script>
+</body>
+
+
+  </div>
+</div>
+
+<!-- Load YouTube IFrame API -->
+<script>
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  var players = [];
+
+  function onYouTubeIframeAPIReady() {
+    for (let i = 1; i <= 5; i++) {
+      players[i] = new YT.Player(`video${i}`, {
+        events: {
+          'onStateChange': (event) => onPlayerStateChange(event, i)
+        }
+      });
+    }
+  }
+
+  function onPlayerStateChange(event, index) {
+    if (event.data === YT.PlayerState.ENDED) {
+      const nextModule = document.getElementById(`module${index + 1}`);
+      if (nextModule) {
+        nextModule.classList.remove("locked");
+        alert(`Module ${index + 1} is now unlocked!`);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

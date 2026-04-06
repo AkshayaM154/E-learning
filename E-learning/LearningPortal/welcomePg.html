@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeniaLearn - E-Learning</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: #f0f4f8;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(120deg, #0f172a, #1e293b);
+        color: #180606;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      #logo img {
+        height: 90%;
+        width: auto;
+        border-radius: 100px;
+      }
+
+      /* Header */
+      header {
+        background: #0a1c3e;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+      }
+
+      header h1 {
+        font-size: 28px;
+        color: #ffffff;
+      }
+
+      header img {
+        height: 40px;
+      }
+
+      header button {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      /* Main content */
+      main {
+        flex: 1;
+        margin-top: 80px;
+        margin-bottom: 60px;
+        text-align: center;
+        font-size: 18px;
+        min-height: calc(100vh - 140px);
+      }
+
+      /* Profile Sidebar */
+      .profile-sidebar {
+        position: fixed;
+        top: 0;
+        right: -320px;
+        width: 300px;
+        height: 100%;
+        background: #ffffff;
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        transition: 0.4s ease;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2000;
+      }
+
+      .profile-sidebar.active {
+        right: 0;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 22px;
+        color: #3b3b98;
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      .profile-sidebar img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-top: 40px;
+        margin-bottom: 15px;
+        border: 2px solid #0a1c3e;
+      }
+
+      .profile-sidebar input[type="file"] {
+        display: none;
+      }
+
+      .edit-photo {
+        cursor: pointer;
+        font-size: 14px;
+        color: #0a1c3e;
+        margin-bottom: 10px;
+      }
+
+      .profile-sidebar input[type="text"] {
+        border: none;
+        border-bottom: 1px solid #aaa;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 16px;
+        outline: none;
+        width: 80%;
+      }
+
+      .profile-sidebar input::placeholder {
+        color: #999;
+        font-style: italic;
+      }
+
+      .profile-sidebar p {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #444;
+        text-align: center;
+        width: 100%;
+      }
+
+      #profile-btn {
+        background-color: #1e2b3b; /* default background */
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      #profile-btn:hover {
+        background-color: #b89d5b; /* hover color */
+        color: #1e2b3b; /* optional: change text color to dark for contrast */
+      }
+
+      .profile-sidebar button {
+        background: #1e2b3b;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin-top: auto;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .profile-sidebar button:hover {
+        background: #b89d5b;
+      }
+
+      /* Footer */
+      footer {
+        background: #0a1c3e;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 15px 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+      }
+
+      footer a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+        cursor: pointer;
+      }
+
+      footer a:hover {
+        color: #b89d5b;
+      }
+
+      /* Course Cards */
+      .course-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .course-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+
+      .course-card h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .course-card p {
+        font-size: 14px;
+        margin-bottom: 8px;
+        color: #444;
+      }
+
+      .course-card button {
+        background: #3b3b98;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .course-card button:hover {
+        background: #575fcf;
+      }
+      #logo {
+        height: 80px;
+        width: auto;
+        border-radius: 100px;
+      }
+
+      .hero-section {
+        width: 100%;
+        min-height: 90vh;
+        background: linear-gradient(135deg, #dceaff, #f5f8ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .hero-container {
+        max-width: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .hero-text {
+        flex: 1;
+        min-width: 300px;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+        color: #002766;
+        margin-bottom: 10px;
+      }
+      .hero-text .highlight {
+        color: #1a73e8;
+      }
+      .hero-text p {
+        font-size: 1.25rem;
+        color: #4f4f4f;
+        margin-bottom: 30px;
+      }
+      .container {
+        font-family: "Segoe UI", sans-serif;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+      }
+
+      .main-heading {
+        text-align: center;
+        font-size: 2.8rem;
+        font-weight: bold;
+        color: #ffffff;
+        margin-top: 40px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.603); /* soft shadow */
+      }
+
+      .sub-heading {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #f0f0f0;
+        margin-bottom: 30px;
+      }
+
+      /* ZeniaLearn emphasized */
+      .highlight-text {
+        color: #ffffff;
+        font-weight: 900;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5); /* stronger for contrast */
+      }
+
+      /* Container Layout */
+      .container {
+        font-family: "Segoe UI", sans-serif;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 60px;
+      }
+
+      /* Heading Section */
+      .heading-section h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+      }
+
+      .heading-section span {
+        color: #00cfff;
+      }
+
+      .heading-section p {
+        font-size: 1.2rem;
+        color: #e0e0e0;
+        margin-bottom: 40px;
+      }
+
+      /* Circle Animation */
+      @keyframes pulse {
+        0% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.05);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Circle Wrapper */
+      .circle-wrapper {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin-bottom: 40px;
+      }
+
+      /* Circle Base Class */
+      .circle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        animation: pulse 4s infinite ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Outer, Middle, Inner Circles */
+      .outer {
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, #66bfff, #3399ff);
+      }
+
+      .mid {
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, #80d0ff, #4da6ff);
+      }
+
+      .inner {
+        width: 140px;
+        height: 140px;
+        background: radial-gradient(circle, #b3e5ff, #66c2ff);
+      }
+
+      /* Center Image */
+      .center-img {
+        width: 100px;
+        border-radius: 50%;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Cards Layout */
+      .card-container {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+        padding: 0 20px;
+      }
+
+      /* Individual Card Styling */
+      .card {
+        background: white;
+        color: #002b5b;
+        border-radius: 15px;
+        padding: 20px 25px;
+        width: 220px;
+        text-align: center;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      /* Hover Effects */
+      .card:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Card Text */
+      .card h2 {
+        font-size: 1.4rem;
+        color: #0077ff;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        color: #444;
+      }
+
+      .quiz-container1 {
+        width: 400px;
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        margin: 10%;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      input,
+      select,
+      bo {
+        width: 100%;
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      bo {
+        background-color: #3f51b5;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+
+      bo:hover {
+        background-color: #303f9f;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #eee;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+
+      #progress-fill {
+        height: 10px;
+        width: 0%;
+        background-color: #3f51b5;
+        transition: width 0.3s ease;
+      }
+
+      #question-text {
+        font-size: 18px;
+        margin: 10px 0;
+      }
+
+      #options-container {
+        margin-top: 10px;
+      }
+
+      .option {
+        background-color: #f1f1f1;
+        padding: 12px;
+        border-radius: 8px;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+
+      .option:hover {
+        background-color: #ddd;
+      }
+
+      .option.correct {
+        background-color: #a5d6a7;
+      }
+
+      .option.wrong {
+        background-color: #ef9a9a;
+      }
+    </style>
+  </head>
+  <body class="bg-overlay">
+    <!-- Header -->
+    <header>
+      <div id="logo">
+        <img src="/images/Logo.png" alt="ZeniaLearn Logo" />
+      </div>
+      <button id="profile-btn">View Profile</button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <section class="container">
+        <!-- Top Heading -->
+        <div class="heading-section">
+          <h1>Welcome to <span class="highlight-text">ZeniaLearn</span></h1>
+          <p>Where learning Never Stops</p>
+        </div>
+
+        <!-- Circle and Center Image -->
+        <div class="circle-wrapper">
+          <div class="circle outer">
+            <div class="circle mid">
+              <div class="circle inner">
+                <img
+                  src="https://img.freepik.com/premium-vector/student-girl-with-ok-hand-gesture-cartoon-illustration_73842-800.jpg"
+                  alt="Girl"
+                  class="center-img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="card-container">
+          <div class="card">
+            <h2>4.8 ⭐</h2>
+            <p>Rated by learners for quality<br />teaching and support</p>
+          </div>
+          <div class="card">
+            <h2>100+ Courses</h2>
+            <p>Across tech, design,<br />business, and more</p>
+          </div>
+          <div class="card">
+            <h2>Certified Programs</h2>
+            <p>Get recognized credentials<br />after course completion</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Profile Sidebar -->
+    <div class="profile-sidebar" id="profile-sidebar">
+      <br /><br /><br />
+      <button class="close-btn" id="close-btn">&times;</button>
+      <img src="/images/user.png" alt="User" id="user-photo" />
+      <br />
+      <label class="edit-photo" for="photo-upload">Change Photo</label>
+      <br />
+      <input type="file" id="photo-upload" accept="image/*" />
+      <br />
+      <input type="text" id="username" placeholder="Name" />
+      <br />
+      <input type="text" id="email" placeholder="Email" />
+      <br />
+      <br />
+      <p id="course"></p>
+      <br />
+      <button>Track Progress</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <a id="classes-link">Classes</a>
+      <a id="course-link">Course</a>
+      <a id="quiz-link">Quiz</a>
+    </footer>
+
+    <!-- Script -->
+    <script>
+      const profileBtn = document.getElementById("profile-btn");
+      const closeBtn = document.getElementById("close-btn");
+      const profileSidebar = document.getElementById("profile-sidebar");
+      const photoUpload = document.getElementById("photo-upload");
+      const userPhoto = document.getElementById("user-photo");
+      const courseDisplay = document.getElementById("course");
+      const mainContent = document.getElementById("main-content");
+
+      profileBtn.addEventListener("click", () =>
+        profileSidebar.classList.add("active"),
+      );
+      closeBtn.addEventListener("click", () =>
+        profileSidebar.classList.remove("active"),
+      );
+
+      photoUpload.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) userPhoto.src = URL.createObjectURL(file);
+      });
+
+      // Sample courses
+      const courses = [
+        {
+          name: "Web Development",
+          desc: "Learn HTML, CSS, JS & more.",
+          img: "https://techwitsclan.com/wp-content/uploads/2024/02/web-development.jpg",
+          link: "course/web/web.html",
+        },
+        {
+          name: "Data Science",
+          desc: "Master Python, ML, and AI.",
+          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1WklZKoexVDmh41RmxlHVfe3svNv9y6lh1w&s",
+          link: "course/datascience/datascience.html",
+        },
+      ];
+      function generateCourseCards() {
+        return courses
+          .map(
+            (course) => `
+        <div class="course-card" data-name="${course.name.toLowerCase()}">
+          <img src="${course.img}" alt="${course.name}">
+          <h3>${course.name}</h3>
+          <p>${course.desc}</p>
+          <p><strong>Duration:</strong> ${course.duration}</p>
+          <button onclick="openCoursePage('${course.link}')">Enroll Now</button>
+        </div>`,
+          )
+          .join("");
+      }
+
+      function openCoursePage(link) {
+        // ✅ Opens in same tab
+        window.location.href = link;
+
+        // ✅ If you want new tab instead, uncomment this line:
+        // window.open(link, "_blank");
+      }
+
+      function activateCourseSearch() {
+        const searchInput = document.getElementById("course-search");
+        const cards = document.querySelectorAll(".course-card");
+        searchInput.addEventListener("input", () => {
+          const term = searchInput.value.toLowerCase();
+          cards.forEach((card) => {
+            const name = card.dataset.name;
+            card.style.display = name.includes(term) ? "block" : "none";
+          });
+        });
+      }
+
+      // Inject Cards After DOM Load
+      window.onload = function () {
+        document.getElementById("course-container").innerHTML =
+          generateCourseCards();
+        activateCourseSearch();
+      };
+
+      // Classes Page Video Data
+      const videos = [
+        {
+          title: " Algorithm and Flowchart ",
+          subject: "cs",
+          url: "https://www.youtube.com/embed/MUkvVLGz89k",
+        },
+        {
+          title: " Core Java Full Course for Beginners ",
+          subject: "cs",
+          url: "https://www.youtube.com/embed/ZFnRvpxpnOc",
+        },
+        {
+          title: " Python Tutorial  ",
+          subject: "cs",
+          url: "https://www.youtube.com/embed/m67-bOpOoPU",
+        },
+        {
+          title: " Computer network ",
+          subject: "cs",
+          url: "https://www.youtube.com/embed/IPvYjXCsTg8",
+        },
+        {
+          title: "AI Basics for Beginners",
+          subject: "cs",
+          url: "https://www.youtube.com/embed/VGFpV3Qj4as",
+        },
+        {
+          title: "Tamil Grammar",
+          subject: "language",
+          url: "https://www.youtube.com/embed/tiFopk8CLN0",
+        },
+        {
+          title: "Hindi",
+          subject: "language",
+          url: "https://www.youtube.com/embed/yn9WAtprjpw",
+        },
+        {
+          title: "English",
+          subject: "language",
+          url: "https://www.youtube.com/embed/aOsILFNgtIo",
+        },
+        {
+          title: "Spanish",
+          subject: "language",
+          url: "https://www.youtube.com/embed/6_5FnCLLYoA",
+        },
+
+        {
+          title: "Graphic Design Basics",
+          subject: "Design course",
+          url: "https://www.youtube.com/embed/GQS7wPujL2k",
+        },
+        {
+          title: "UI/UX",
+          subject: "Design course",
+          url: "https://www.youtube.com/embed/BU_afT-aIn0",
+        },
+        {
+          title: "Animation",
+          subject: "Design course",
+          url: "https://www.youtube.com/embed/6XBq8_iNlxY",
+        },
+        {
+          title: "Video editing",
+          subject: "Design course",
+          url: "https://www.youtube.com/embed/gbZ6hCNlq7g",
+        },
+        {
+          title: "Fashion designer",
+          subject: "Design course",
+          url: "https://www.youtube.com/embed/Uwd0EmxFGlc",
+        },
+
+        {
+          title: "Physics for Beginners",
+          subject: "Sci",
+          url: "https://www.youtube.com/embed/wUgYa5YLBbM",
+        },
+        {
+          title: "Organic Chemistry",
+          subject: "Sci",
+          url: "https://www.youtube.com/embed/HhT2E7wuAgg",
+        },
+        {
+          title: "Biology",
+          subject: "Sci",
+          url: "https://www.youtube.com/embed/tZE_fQFK8EY",
+        },
+
+        {
+          title: " Life Cycle of a Butterfly",
+          subject: "Sci",
+          url: "https://www.youtube.com/embed/3kZD6rlSLUw",
+        },
+
+        {
+          title: "Demand",
+          subject: "eco",
+          url: "https://www.youtube.com/embed/kIFBaaPJUO0",
+        },
+
+        {
+          title: "Behavioral economics",
+          subject: "eco",
+          url: "https://www.youtube.com/embed/o1aRJeDe8j8",
+        },
+        {
+          title: "Market structures",
+          subject: "eco",
+          url: "https://www.youtube.com/embed/u1xIZOieOUw",
+        },
+        {
+          title: "Labor Economics",
+          subject: "eco",
+          url: "https://www.youtube.com/embed/9gxu82xEq2s",
+        },
+
+        {
+          title: "Industrial Revolution",
+          subject: "his",
+          url: "https://www.youtube.com/embed/OZ9VImYTig",
+        },
+
+        {
+          title: "World War I",
+          subject: "his",
+          url: "https://www.youtube.com/embed/G1p6rlDCxq0",
+        },
+        {
+          title: "Cold War",
+          subject: "his",
+          url: "https://www.youtube.com/embed/XDrykOhrb5s",
+        },
+        {
+          title: "Women's History",
+          subject: "his",
+          url: "https://www.youtube.com/embed/pcrbIvyz-Js",
+        },
+      ];
+      function generateVideoCards() {
+        return videos
+          .map(
+            (video) => `
+    <div class="video-card" data-subject="${video.subject}" 
+         style="background:#fff; border-radius:8px; padding:15px; box-shadow:0 0 5px rgba(0,0,0,0.1);">
+      <div style="height:150px; border-radius:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+        <iframe width="100%" height="150" src="${
+          video.url
+        }" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <h3 style="font-size:16px;">${video.title}</h3>
+      <p style="font-size:13px; color:#555;">Subject: ${video.subject.toUpperCase()}</p>
+    </div>`,
+          )
+          .join("");
+      }
+
+      function activateVideoFilters() {
+        const searchInput = document.getElementById("search");
+        const subjectFilter = document.getElementById("subject-f");
+        const videoGrid = document.getElementById("video-grid");
+
+        function filterVideos() {
+          const searchTerm = searchInput.value.toLowerCase();
+          const subject = subjectFilter.value;
+
+          Array.from(videoGrid.children).forEach((card) => {
+            const title = card.querySelector("h3").textContent.toLowerCase();
+            const cardSubject = card.dataset.subject;
+
+            const matchesSearch = title.includes(searchTerm);
+            const matchesSubject = subject === "all" || subject === cardSubject;
+
+            card.style.display =
+              matchesSearch && matchesSubject ? "block" : "none";
+          });
+        }
+
+        searchInput.addEventListener("input", filterVideos);
+        subjectFilter.addEventListener("change", filterVideos);
+      }
+      function loadPage(page) {
+        if (page === "classes") {
+          mainContent.innerHTML = `
+          <div style="margin-bottom:20px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="search" placeholder="Search videos..." 
+                   style="padding:8px; width:250px; border:1px solid #aaa; border-radius:5px;">
+            <select id="subject-f" style="padding:8px; border:1px solid #aaa; border-radius:5px;">
+              <option value="all">All Subjects</option>
+              <option value="cs">Computer Science</option>
+              <option value="Sci">Science</option>
+              <option value="math">Mathematics</option>
+              <option value="eco">Economics</option>
+              <option value="his">History</option>
+              <option value="Design course">Design course</option>
+            </select>
+          </div>
+          <div id="video-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:15px; padding:10px;">
+            ${generateVideoCards()}
+          </div>`;
+          activateVideoFilters();
+        } else if (page === "course") {
+          mainContent.innerHTML = `
+          <div style="margin-bottom:20px; display:flex; justify-content:center;">
+            <input type="text" id="course-search" placeholder="Search courses..." 
+                   style="padding:8px; width:250px; border:1px solid #aaa; border-radius:5px;">
+          </div>
+          <div id="course-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:15px; margin-top:20px;">
+            ${generateCourseCards()}
+          </div>`;
+          activateCourseSearch();
+        } else if (page === "quiz") {
+          mainContent.innerHTML = `
+		  <center>
+		  <div class=pls>
+			  <div class="quiz-container1">
+			    <!-- Start Screen -->
+			    <div class="start-screen" id="start-screen">
+			      <h2>📘 Subject Quiz</h2>
+			      <p>Select your preferences to begin your learning journey!</p>
+
+			      <label for="num-questions">📝 Number of Questions:</label>
+			      <input type="number" id="num-questions" min="1" max="10" value="5">
+
+			      <label for="category">📚 Subject Category:</label>
+			      <select id="category">
+			        <option value="9">General Knowledge</option>
+			        <option value="18">Computer Science</option>
+			        <option value="21">Sports & Games</option>
+			        <option value="22">Geography</option>
+			        <option value="23">History</option>
+			      </select>
+
+			      <label for="difficulty">🎯 Difficulty Level:</label>
+			      <select id="difficulty">
+			        <option value="easy">Easy</option>
+			        <option value="medium">Medium</option>
+			        <option value="hard">Hard</option>
+			      </select>
+
+			      <button id="start-btn">🚀 Start Quiz</button>
+			    </div>
+
+			    <!-- Quiz Screen -->
+			    <div class="quiz-screen hidden" id="quiz-screen">
+			      <div class="progress-bar">
+			        <div id="progress-fill"></div>
+			      </div>
+			      <div id="question-text">Question will appear here</div>
+			      <div id="options-container"></div>
+			      <button id="next-btn">Next ➡️</button>
+			    </div>
+
+			    <!-- Result Screen -->
+			    <div class="result-screen hidden" id="result-screen">
+			      <h2>🎉 Quiz Completed!</h2>
+			      <p id="score-text">Your score: 0/5</p>
+			      <button id=bo onclick="restartQuiz()">🔁 Restart Quiz</button>
+			    </div>
+			  </div>
+		 </div>
+		 </center>`;
+        }
+        const startBtn = document.getElementById("start-btn");
+        const quizScreen = document.getElementById("quiz-screen");
+        const startScreen = document.getElementById("start-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+        const nextBtn = document.getElementById("next-btn");
+        const progressFill = document.getElementById("progress-fill");
+        const scoreText = document.getElementById("score-text");
+
+        let questions = [];
+        let currentQuestion = 0;
+        let score = 0;
+
+        startBtn.addEventListener("click", async () => {
+          const amount = document.getElementById("num-questions").value;
+          const category = document.getElementById("category").value;
+          const difficulty = document.getElementById("difficulty").value;
+
+          const url = `https://opentdb.com/api.php?amount=${amount}&category=${category}&difficulty=${difficulty}&type=multiple`;
+          const res = await fetch(url);
+          const data = await res.json();
+          questions = data.results;
+          score = 0;
+          currentQuestion = 0;
+
+          startScreen.classList.add("hidden");
+          quizScreen.classList.remove("hidden");
+          showQuestion();
+        });
+
+        function showQuestion() {
+          const q = questions[currentQuestion];
+          const answers = [...q.incorrect_answers];
+          const randomIndex = Math.floor(Math.random() * 4);
+          answers.splice(randomIndex, 0, q.correct_answer);
+
+          questionText.innerHTML = `${currentQuestion + 1}. ${q.question}`;
+          optionsContainer.innerHTML = "";
+
+          answers.forEach((answer) => {
+            const btn = document.createElement("div");
+            btn.classList.add("option");
+            btn.innerHTML = answer;
+            btn.addEventListener("click", () =>
+              selectAnswer(btn, q.correct_answer),
+            );
+            optionsContainer.appendChild(btn);
+          });
+
+          progressFill.style.width =
+            (currentQuestion / questions.length) * 100 + "%";
+          nextBtn.style.display = "none";
+        }
+
+        function selectAnswer(selectedBtn, correct) {
+          const options = document.querySelectorAll(".option");
+          options.forEach((btn) => {
+            btn.classList.add("disabled");
+            if (btn.innerText === correct) {
+              btn.classList.add("correct");
+            } else if (btn === selectedBtn) {
+              btn.classList.add("wrong");
+            }
+            btn.style.pointerEvents = "none";
+          });
+
+          if (selectedBtn.innerText === correct) {
+            score++;
+          }
+
+          nextBtn.style.display = "block";
+        }
+
+        nextBtn.addEventListener("click", () => {
+          currentQuestion++;
+          if (currentQuestion < questions.length) {
+            showQuestion();
+          } else {
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            scoreText.innerText = `Your Score: ${score} / ${questions.length}`;
+          }
+        });
+
+        function restartQuiz() {
+          resultScreen.classList.add("hidden");
+          startScreen.classList.remove("hidden");
+        }
+      }
+      document
+        .getElementById("classes-link")
+        .addEventListener("click", () => loadPage("classes"));
+      document
+        .getElementById("course-link")
+        .addEventListener("click", () => loadPage("course"));
+      document
+        .getElementById("quiz-link")
+        .addEventListener("click", () => loadPage("quiz"));
+    </script>
+  </body>
+</html>

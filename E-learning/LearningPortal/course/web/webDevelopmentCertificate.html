@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeniaLearn Certificate</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(to right, #e0eafc, #cfdef3);
+        text-align: center;
+        padding: 30px;
+      }
+
+      .wrapper {
+        margin-bottom: 30px;
+      }
+
+      input {
+        padding: 10px;
+        width: 250px;
+        font-size: 16px;
+        border-radius: 5px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin-left: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        background-color: #4caf50;
+        color: white;
+        border-radius: 5px;
+      }
+
+      .certificate {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      #certificateContent {
+        position: relative;
+        width: 800px;
+        height: 600px;
+        background: #fff url("border.png") no-repeat center center;
+        background-size: cover;
+        padding: 40px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        border: 10px double #555;
+        box-sizing: border-box;
+      }
+
+      #certificateContent h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      #certificateContent h2 {
+        font-size: 28px;
+        margin: 10px 0;
+        color: #2e7d32;
+      }
+
+      #certificateContent h3 {
+        font-size: 22px;
+        color: #1a237e;
+      }
+
+      #certificateContent p {
+        font-size: 18px;
+        margin: 5px 0;
+      }
+
+      .logo {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        width: 100px;
+      }
+
+      .signature {
+        position: absolute;
+        margin-top: 10p0x;
+        right: 50px;
+        width: 120px;
+        opacity: 0.9;
+      }
+
+      #downloadBtn {
+        margin-top: 20px;
+        background-color: #2196f3;
+      }
+      .logo {
+        border-radius: 50px;
+        width: 70px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <br /><br /><br />
+      <h2>🎉 Quiz Completed!</h2>
+      <p>Enter your name to receive your certificate:</p>
+      <input type="text" id="nameInput" placeholder="Enter your name" />
+      <button onclick="generateCertificate()">View Certificate</button>
+    </div>
+
+    <div id="certificate" class="certificate hidden">
+      <div id="certificateContent">
+        <img
+          src="/images/Logo.png"
+          class="logo"
+          alt="ZeniaLearn Logo"
+        />
+        <br /><br /><br /><br /><br />
+        <h1>Certificate of Completion</h1>
+        <p>This is to certify that</p>
+        <h2 id="certName">Your Name</h2>
+        <p>
+          has successfully completed course
+          <strong>"Web Development" </strong>at
+        </p>
+        <h3>ZeniaLearn</h3>
+
+        <p>Issued on: <span id="date"></span></p>
+
+        <img
+          src="/images/sign.png"
+          class="signature"
+          alt="Signature"
+        />
+        <br /><br />
+        <p class="signature">Signature</p>
+      </div>
+
+      <button id="downloadBtn">Download certificate</button>
+    </div>
+
+    <script>
+      function generateCertificate() {
+        const name = document.getElementById("nameInput").value.trim();
+        if (!name) {
+          alert("Please enter your name!");
+          return;
+        }
+
+        document.getElementById("certName").textContent = name;
+        document.querySelector(".certificate").classList.remove("hidden");
+      }
+
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", function () {
+          html2canvas(document.getElementById("certificateContent")).then(
+            (canvas) => {
+              const link = document.createElement("a");
+              link.download = "ZeniaLearn_Certificate.png";
+              link.href = canvas.toDataURL("image/png");
+              link.click();
+            }
+          );
+        });
+      document.getElementById("date").textContent =
+        new Date().toLocaleDateString();
+
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", function () {
+          const certificate = document.getElementById("certificateContent");
+
+          html2canvas(certificate).then((canvas) => {
+            const imgData = canvas.toDataURL("image/png");
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF("landscape", "px", [
+              canvas.width,
+              canvas.height,
+            ]);
+
+            pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+            pdf.save("Web_Development_Certificate.pdf");
+          });
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </body>
+</html>
